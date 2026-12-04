@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>给储笨笨的微波炉说明书！！</title>
+<meta name="description" content="给彤彤的微波炉傻瓜说明书：选你要弄的东西，一步一步照着按。格兰仕 S1-SDGF3。">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fff; --ink:#2b2620; --muted:#8a7f72;
+    --orange:#e86a2c; --orange-soft:#fdeee3; --green:#2e9e62; --green-soft:#e6f5ec;
+    --red:#d93a2b; --red-soft:#fdecea; --line:#efe7dc;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6}
+  .wrap{max-width:560px; margin:0 auto; padding:18px 14px 56px}
+  header{text-align:center; padding:10px 0 4px}
+  .emoji{font-size:46px}
+  h1{font-size:38px; line-height:1.25; margin:6px 0 4px; font-weight:900; letter-spacing:1px}
+  .sub{color:var(--muted); font-size:15px; margin:0}
+  .who{display:inline-block; margin-top:10px; background:var(--orange-soft); color:var(--orange); font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px}
+  h2.q{font-size:21px; text-align:center; margin:22px 0 12px}
+  /* 大选择格 */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .pick{border:2px solid var(--line); background:var(--card); border-radius:22px; padding:18px 8px 14px; text-align:center; cursor:pointer; font-family:inherit; box-shadow:0 2px 8px rgba(90,60,20,.05)}
+  .pick:active{transform:scale(.97)}
+  .pick .pi{font-size:38px; display:block; line-height:1.2}
+  .pick .pn{font-size:18px; font-weight:800; display:block; margin-top:4px}
+  .pick .pd{font-size:12.5px; color:var(--muted); display:block}
+  /* 向导 */
+  #wizard{display:none}
+  .back{background:none; border:none; font-size:16px; color:var(--orange); font-weight:700; cursor:pointer; padding:8px 0; font-family:inherit}
+  .wtitle{text-align:center; font-size:24px; font-weight:800; margin:2px 0 2px}
+  .wsub{text-align:center; color:var(--muted); font-size:14px; margin:0 0 8px}
+  .dots{display:flex; justify-content:center; gap:7px; margin:10px 0 16px}
+  .dots i{width:11px; height:11px; border-radius:50%; background:#e7ddd0; display:block}
+  .dots i.done{background:var(--green)}
+  .dots i.now{background:var(--orange); transform:scale(1.3)}
+  .step{display:none; background:var(--card); border:2px solid var(--line); border-radius:24px; padding:24px 18px 20px; text-align:center; box-shadow:0 3px 12px rgba(90,60,20,.06)}
+  .step.show{display:block}
+  .snum{display:inline-block; background:var(--orange); color:#fff; font-weight:800; font-size:14px; padding:3px 14px; border-radius:999px}
+  .stitle{font-size:23px; font-weight:800; margin:12px 0 6px; line-height:1.4}
+  .sdetail{font-size:16.5px; color:#4c443b; margin:0 auto; max-width:420px}
+  .sdetail b{color:var(--ink)}
+  /* 仿真面板按钮 */
+  .panel{background:#17130f; border-radius:16px; padding:14px 10px; margin:16px auto 4px; max-width:300px}
+  .panel .plabel{color:#9c8f81; font-size:11px; letter-spacing:2px; margin-bottom:8px}
+  .pbtn{display:inline-block; background:#241d17; border:1.5px solid #6b5d4f; color:#fff; border-radius:12px; padding:10px 18px; font-size:18px; font-weight:700; box-shadow:0 0 0 3px rgba(232,106,44,.35)}
+  .pbtn.round{border-radius:50%; width:86px; height:86px; line-height:1.25; padding:0; font-size:16px}
+  .pbtn small{display:block; font-size:12px; color:#ffb27a; font-weight:600}
+  .warn{background:var(--red-soft); color:var(--red); border-radius:14px; padding:10px 14px; font-size:15px; font-weight:600; margin-top:14px}
+  .tip{background:var(--green-soft); color:#1f6f43; border-radius:14px; padding:10px 14px; font-size:15px; margin-top:14px}
+  .next{display:block; width:100%; margin-top:18px; background:var(--green); color:#fff; border:none; border-radius:18px; padding:17px; font-size:19px; font-weight:800; cursor:pointer; font-family:inherit}
+  .next:active{transform:scale(.98)}
+  .finish-emoji{font-size:56px}
+  /* 红线卡 */
+  .danger{background:var(--red-soft); border:1.5px solid #f6d5d1; border-radius:22px; padding:16px 18px; margin-top:22px}
+  .danger h3{color:var(--red); margin:0 0 6px; font-size:18px}
+  .danger ul{margin:0; padding-left:20px; font-size:15px}
+  .danger li{margin:5px 0}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="emoji">🍗</div>
+    <h1>给储笨笨的<br>微波炉说明书！！</h1>
+    <p class="sub">不用记，不用想，照着点就行</p>
+    <span class="who">📖 格兰仕微波炉 · 一步一步跟着点</span>
+  </header>
+
+  <div id="home">
+    <h2 class="q">👇 你想弄啥？点它</h2>
+    <div class="grid" id="grid"></div>
+
+    <div class="danger">
+      <h3>⛔ 先记住这 3 条</h3>
+      <ul>
+        <li><b>铁的、钢的盆不能放进去</b>（会打火花）</li>
+        <li><b>带壳的鸡蛋不能叮</b>，会炸开</li>
+        <li><b>里面没东西的时候不能开机</b></li>
+      </ul>
+    </div>
+    <footer>弄之前先点上面的大按钮，一步一步跟着走<br>fhf666.top/wbl/</footer>
+  </div>
+
+  <div id="wizard">
+    <button class="back" id="backBtn">← 重新选</button>
+    <div class="wtitle" id="wTitle"></div>
+    <p class="wsub">一次只做一步，做完点绿色大按钮</p>
+    <div class="dots" id="dots"></div>
+    <div id="steps"></div>
+  </div>
+</div>
+
+<script>
+/* btn = 要在微波炉上找的按钮原话；round = 圆形启动键 */
+var FLOWS = {
+  defrostMeat: {icon:"🥩", name:"化冻 · 肉", desc:"猪牛羊、鸡肉", steps:[
+    {t:"先把肉拿出来放盘子里", d:"把肉从<b>塑料袋里拿出来</b>，袋子上的<b>铁丝、金属夹子扔掉</b>。肉放在<b>瓷盘子</b>里，摊平，别堆成一坨。", warn:"铁的东西千万不能进微波炉！"},
+    {t:"放进去，关好门", d:"盘子放进微波炉中间，<b>门推紧关好</b>，听到咔哒一声就行。"},
+    {t:"点这个按钮：营养解冻", d:"在面板<b>右下角</b>找这四个字，点它。", btn:"营养解冻"},
+    {t:"调到 -1℃", d:"慢慢点，<b>点一下看一下屏幕</b>。屏幕上有三个数：-1℃、0℃、3℃。<b>停在 -1℃ 就别点了。</b>"},
+    {t:"调重量", d:"按 <b>+</b> 或 <b>−</b>，把屏幕上的数字调到<b>和肉一样重</b>。<br>袋子上写着重量；<b>500 就是一斤</b>。差不多就行，不用特别准。", btn:"—　参数设置　+"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它，就开始化了。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"听到响，翻个面", d:"化到一半它会<b>响几声停下来</b>，别怕。开门，把肉<b>翻个面</b>，粘在一起的掰开，再关门，<b>再点一次启动</b>。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完，先别急着拿", d:"全部响完后<b>等 3 分钟</b>再开门，肉会更匀。拿盘子<b>垫块布</b>，盘子有点烫。", tip:"✅ 化好了！肉变软、能切开就对了。化开的肉今天吃掉，别再冻回去。"}
+  ]},
+  defrostSea: {icon:"🦐", name:"化冻 · 海鲜", desc:"鱼、虾", steps:[
+    {t:"先把海鲜放盘子里", d:"从袋子里拿出来，<b>铁丝夹子扔掉</b>，鱼虾平铺在<b>瓷盘子</b>里，别叠罗汉。", warn:"铁的东西千万不能进微波炉！"},
+    {t:"放进去，关好门", d:"盘子放进微波炉中间，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：营养解冻", d:"在面板<b>右下角</b>找这四个字，点它。", btn:"营养解冻"},
+    {t:"调到 0℃", d:"慢慢点，<b>点一下看一下屏幕</b>。停在 <b>0℃</b> 就别点了（不是 -1℃，也不是 3℃）。"},
+    {t:"调重量", d:"按 <b>+</b> 或 <b>−</b>，把数字调到<b>和海鲜一样重</b>。<b>500 就是一斤</b>，差不多就行。", btn:"—　参数设置　+"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"听到响，翻个面", d:"中途响了就开门<b>翻个面</b>，已经软了的先挑出来放旁边，剩下的关门<b>再点启动</b>继续。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完等 2 分钟", d:"再开门拿出来，<b>垫块布</b>防烫。", tip:"✅ 好了！海鲜化过头会变柴，软了能掰开就赶紧停。"}
+  ]},
+  defrostDough: {icon:"🥟", name:"化冻 · 面点", desc:"包子、馒头、饺子", steps:[
+    {t:"先把面点放盘子里", d:"从袋子里拿出来，放<b>瓷盘子</b>里，一个一个<b>分开放</b>，别粘在一起。"},
+    {t:"放进去，关好门", d:"盘子放进微波炉中间，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：营养解冻", d:"在面板<b>右下角</b>找这四个字，点它。", btn:"营养解冻"},
+    {t:"调到 3℃", d:"慢慢点，<b>点一下看一下屏幕</b>。停在 <b>3℃</b> 就别点了。"},
+    {t:"调重量", d:"按 <b>+</b> 或 <b>−</b>，把数字调到<b>差不多的重量</b>就行。", btn:"—　参数设置　+"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完等 2 分钟再拿", d:"<b>垫块布</b>开门拿出来。", tip:"✅ 好了！这个档专门化面点，表皮不会干巴。"}
+  ]},
+  reheat: {icon:"🍚", name:"热饭 · 热菜", desc:"剩饭剩菜", steps:[
+    {t:"饭菜放进能进微波炉的碗", d:"用<b>瓷碗、玻璃碗</b>，别用铁碗和塑料袋。饭太干就<b>洒几滴水</b>。", warn:"铁碗不能进！"},
+    {t:"放进去，关好门", d:"碗放中间，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：自动翻热", d:"在面板<b>右边</b>找这四个字，点它。这个最省事，<b>不用管几分钟</b>，它自己会算。", btn:"自动翻热"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完，搅一搅再吃", d:"开门先<b>搅一搅、翻一翻</b>，尝一口中间热没热透。<b>碗很烫，垫布拿！</b>", tip:"没热透？关上门，再点一次启动，就是多热 30 秒，还不够就再点一次。"}
+  ]},
+  milk: {icon:"🥛", name:"热牛奶 · 咖啡", desc:"一杯的量", steps:[
+    {t:"倒进杯子里", d:"牛奶倒进<b>瓷杯或玻璃杯</b>，倒<b>八分满</b>就行，别太满。"},
+    {t:"放进去，关好门", d:"杯子放中间，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：牛奶/咖啡", d:"在面板<b>左边</b>找它，点一下就行，它自己知道热多久。", btn:"牛奶 / 咖啡"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完，搅一搅再喝", d:"先<b>搅一搅或者晃一晃</b>再喝。", warn:"小心：看着不冒气，喝下去可能烫嘴！先小口试。"}
+  ]},
+  bun: {icon:"🥯", name:"热包子 · 馒头", desc:"从冰箱拿出来的", steps:[
+    {t:"先洒点水", d:"包子馒头放盘子里，<b>手沾水在上面抹一下</b>，或者洒几滴水，这样热出来不干。"},
+    {t:"放进去，关好门", d:"盘子放中间，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：微波", d:"在面板<b>左下边</b>找这两个字，<b>只点一下</b>，别连点。", btn:"微　波"},
+    {t:"点时间：1分 一下", d:"面板<b>最上面一排</b>，点一下 <b>1分</b>。两个包子就点两下 1分。", btn:"1分"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"响完，捏一捏", d:"捏着软乎乎、冒热气就好了。<b>小心里面的馅烫嘴。</b>", tip:"还凉？再点一次启动，多热 30 秒就行。"}
+  ]},
+  wings: {icon:"🍗", name:"烤鸡翅", desc:"有现成按钮", steps:[
+    {t:"鸡翅先腌好、摆好", d:"鸡翅放在<b>烤架</b>上（买微波炉时带的那个铁架子，这个可以用），一个个分开摆。生的鸡翅要先用调料腌一会儿才好吃。", tip:"烤东西的时候，烤架是专门配的，能用，放心。"},
+    {t:"放进去，关好门", d:"烤架放进去，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：烤鸡翅", d:"面板上就有这三个字，点它，<b>别的不用管</b>。", btn:"烤 鸡 翅"},
+    {t:"调分量", d:"按 <b>+</b> 或 <b>−</b>，调到<b>和鸡翅差不多的重量</b>就行。", btn:"—　参数设置　+"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始烤。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"听到响，翻个面", d:"中途响了，开门把鸡翅<b>一个个翻面</b>，关门<b>再点启动</b>。翻了面才两边都焦黄。", warn:"烤架和鸡翅都很烫！用筷子翻，别用手。"},
+    {t:"响完看看熟没熟", d:"撕开最厚的一个，<b>里面没有血水、不是粉红色</b>就是熟了。", tip:"还没熟？关门点启动，一次多烤 30 秒，慢慢加。"}
+  ]},
+  ribs: {icon:"🍖", name:"烤排骨", desc:"有现成按钮", steps:[
+    {t:"排骨先腌好、摆好", d:"腌好的排骨放在<b>烤架</b>上，一块块分开摆，别叠着。"},
+    {t:"放进去，关好门", d:"烤架放进去，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：烤排骨", d:"面板上就有这三个字，点它。", btn:"烤 排 骨"},
+    {t:"调分量", d:"按 <b>+</b> 或 <b>−</b>，调到<b>和排骨差不多的重量</b>就行。", btn:"—　参数设置　+"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始烤。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"听到响，翻个面", d:"中途响了开门<b>翻个面</b>，关门<b>再点启动</b>。", warn:"很烫！用筷子夹，别用手。"},
+    {t:"响完看看熟没熟", d:"肉能轻松从骨头上撕下来、不带血水，就是熟了。", tip:"还没熟？关门点启动，一次多烤 30 秒，慢慢加。"}
+  ]},
+  grill: {icon:"🔥", name:"烤其他东西", desc:"红薯、鸡腿等", steps:[
+    {t:"东西放烤架上", d:"要烤的东西放<b>烤架</b>上摆好。红薯先<b>洗干净、擦干</b>，不用削皮。"},
+    {t:"放进去，关好门", d:"烤架放进去，<b>门推紧关好</b>。"},
+    {t:"点这个按钮：光波/组合", d:"点它，<b>点一下看一下屏幕</b>，停在只有「<b>光波</b>」两个字的时候就别点了。", btn:"光波 / 组合"},
+    {t:"点时间", d:"用最上面一排按钮拼时间：<b>红薯约 15 分钟</b>（点 5分 三下）、<b>鸡腿约 12 分钟</b>、<b>吐司馒头片 3 分钟</b>就够。", btn:"5分　1分　10秒"},
+    {t:"点圆圆的启动按钮", d:"面板<b>最右下角</b>那个圆按钮，点它开始。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"烤一半，翻个面", d:"时间过一半，开门<b>翻个面</b>，关门<b>再点启动</b>，两边才匀。", warn:"里面很烫，用筷子翻，别用手。"},
+    {t:"响完看看", d:"红薯捏着软了就是好了；肉类撕开<b>没有血水</b>才算熟。", tip:"没熟就再点启动，一次加 30 秒，慢慢来。"}
+  ]},
+  clean: {icon:"🧼", name:"杀菌 · 除味", desc:"微波炉脏了臭了", steps:[
+    {t:"先除味：一碗水", d:"拿个碗装<b>半碗水</b>，挤点<b>柠檬汁</b>，没有柠檬倒点<b>醋</b>也行，放进微波炉。"},
+    {t:"点微波，再点 1分 三下", d:"先点一下<b>微波</b>，再点最上面一排的 <b>1分</b>，点<b>三下</b>（一共 3 分钟）。", btn:"微波　→　1分 ×3"},
+    {t:"点启动，等它响完", d:"点圆按钮启动。响完<b>先别开门，闷 5 分钟</b>，再拿湿抹布把里面擦一遍，油污一擦就掉。", btn:"启动<small>+30秒</small>", round:1},
+    {t:"杀菌：点智能杀菌", d:"想给里面杀菌：把水碗拿出来，空着关门，点<b>智能杀菌</b>，再点<b>启动</b>，等它自己响完就行。", btn:"智能杀菌"},
+    {t:"擦干就完事", d:"最后用干布把里面擦干，<b>开着门晾一会儿</b>。", tip:"✅ 干净啦！这台是平底的，没有转盘，一擦就好，别用钢丝球。"}
+  ]}
+};
+var ORDER = ["defrostMeat","defrostSea","defrostDough","reheat","milk","bun","wings","ribs","grill","clean"];
+
+var grid = document.getElementById("grid");
+ORDER.forEach(function(k){
+  var f = FLOWS[k];
+  var b = document.createElement("button");
+  b.className = "pick";
+  b.innerHTML = '<span class="pi">'+f.icon+'</span><span class="pn">'+f.name+'</span><span class="pd">'+f.desc+'</span>';
+  b.onclick = function(){ openFlow(k); };
+  grid.appendChild(b);
+});
+
+var curFlow = null, curStep = 0;
+function openFlow(k){
+  curFlow = FLOWS[k]; curStep = 0;
+  document.getElementById("home").style.display = "none";
+  document.getElementById("wizard").style.display = "block";
+  document.getElementById("wTitle").textContent = curFlow.icon + " " + curFlow.name;
+  var stepsEl = document.getElementById("steps");
+  stepsEl.innerHTML = "";
+  curFlow.steps.forEach(function(s, i){
+    var div = document.createElement("div");
+    div.className = "step";
+    var html = '<span class="snum">第 '+(i+1)+' 步 / 共 '+curFlow.steps.length+' 步</span>' +
+      '<div class="stitle">'+s.t+'</div><p class="sdetail">'+s.d+'</p>';
+    if (s.btn){ html += '<div class="panel"><div class="plabel">在微波炉上找这个按钮 👇</div><span class="pbtn'+(s.round?" round":"")+'">'+s.btn+'</span></div>'; }
+    if (s.warn){ html += '<div class="warn">⚠️ '+s.warn+'</div>'; }
+    if (s.tip){ html += '<div class="tip">'+s.tip+'</div>'; }
+    if (i < curFlow.steps.length - 1){
+      html += '<button class="next">✅ 做好了，下一步 →</button>';
+    } else {
+      html += '<button class="next" id="finishBtn">🎉 完成，回到开头</button>';
+    }
+    div.innerHTML = html;
+    var nx = div.querySelector(".next");
+    nx.onclick = function(){
+      if (i < curFlow.steps.length - 1){ showStep(i+1); } else { goHome(); }
+    };
+    stepsEl.appendChild(div);
+  });
+  showStep(0);
+  window.scrollTo(0,0);
+}
+function showStep(i){
+  curStep = i;
+  var all = document.querySelectorAll(".step");
+  all.forEach(function(el, j){ el.classList.toggle("show", j===i); });
+  var dots = document.getElementById("dots");
+  dots.innerHTML = "";
+  curFlow.steps.forEach(function(_, j){
+    var d = document.createElement("i");
+    if (j < i) d.className = "done";
+    if (j === i) d.className = "now";
+    dots.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById("wizard").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0,0);
+}
+document.getElementById("backBtn").onclick = goHome;
+</script>
+</body>
+</html>
